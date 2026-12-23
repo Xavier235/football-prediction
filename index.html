@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football Prediction — Next 7 Days</title>
+<meta name="description" content="Match winner picks for the big five leagues: next 7 days, plain reasons, and an honest right/wrong record.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fcfcfc,#141518);--panel:light-dark(#fff,#1f2126);--ink:light-dark(#17181a,#f2f3f5);--muted:light-dark(#5c6067,#a7adb6);--line:light-dark(#e4e6ea,#2c2f36);--accent:#087f5f;--accentSoft:light-dark(#e3f4ee,#12362c)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.kicker{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+h1{font-size:34px;line-height:1.1;margin:10px 0 6px;text-wrap:balance}
+.record{font-family:ui-monospace,Menlo,monospace;font-size:42px;font-weight:700;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.record small{font-size:15px;color:var(--muted);font-weight:500}
+.note{color:var(--muted);line-height:1.5;font-size:15px}
+.day{font-size:18px;margin:28px 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;animation:rise .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.time{font-family:ui-monospace,Menlo,monospace;color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:12px 0}
+.team{font-weight:800;font-size:17px;line-height:1.25}.away{text-align:right}.pos{color:var(--muted);font-weight:500;font-size:13px}.vs{color:var(--muted)}
+.chip{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:6px 12px}
+.reason{color:var(--muted);line-height:1.5;font-size:14px;margin:10px 0 0}
+details{margin-top:10px}summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--accent);min-height:44px;display:flex;align-items:center}
+.factors{font-size:14px;line-height:1.55}.factors div{border-top:1px solid var(--line);padding:10px 2px}.factors span{color:var(--muted);display:block;font-size:12px}
+footer{color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:32px;padding-top:16px}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="kicker">NEXT 7 DAYS · BIG 5 LEAGUES</p>
+<h1>Football winner picks</h1>
+<p class="note">One pick per match — home win, draw or away win — with a short plain reason. Picks lock at kickoff. The record below updates at full time.</p>
+<div class="record" id="record">0 <small>right</small> · 0 <small>wrong</small></div>
+<p class="note" id="recordNote">No picks settled yet — the record starts after the first full-time results.</p>
+<div id="list"></div>
+<footer>
+<p><strong>This week:</strong> morning check on 23 Dec 2026. La Liga, Serie A and Ligue 1 return on 2 January and the Bundesliga on 8 January, so this week's list is Premier League only (26–30 Dec).</p>
+<p>Picks use league position on 21 Dec, recent form, home advantage and past meetings. Football has upsets, so no percentage is promised — the record shows the true level. Postponed matches are skipped, and unsure results are not counted until sources agree.</p>
+</footer>
+</main>
+<script>
+var M=[
+["2026-12-26T12:30:00Z","Aston Villa",7,"Leeds United",5,"Aston Villa win","Villa Park","Villa are unbeaten in 12 league games and just won 2-0 at Chelsea, and they are at home. Leeds are 5th, so this is not a soft game, but Villa's form carries it.","Villa: unbeaten in 12, won 2-0 at Chelsea. Leeds: beat Fulham 3-0.","No clear past-meeting edge — the pick leans on Villa's run and home advantage."],
+["2026-12-26T15:00:00Z","Everton",14,"Sunderland",16,"Draw","Hill Dickinson Stadium","14th against 16th, both short on wins and goals. Home helps Everton a little, but not enough to call a winner with confidence.","Everton have gone six league games without a win. Sunderland drew 2-2 at Palace.","Two close sides — past meetings do not separate them much."],
+["2026-12-26T15:00:00Z","Fulham",17,"Brighton & Hove Albion",3,"Brighton & Hove Albion win","Craven Cottage","Brighton are 3rd and won 4-0 last time with 26 shots. Fulham have not won in eight games, even at home.","Fulham: no win in last eight, lost 3-0 at Leeds. Brighton: won 4-0 at Ipswich.","Position and current form both point the same way."],
+["2026-12-26T15:00:00Z","Ipswich Town",19,"Brentford",6,"Brentford win","Portman Road Stadium","Ipswich have not won in 10 games and lost their last four. Brentford are 6th with only three losses in 16.","Ipswich: 10 without a win, lost 4-0 at Brighton. Brentford: lost 4-1 at Newcastle but top-six all season.","19th v 6th — the gap outweighs home advantage."],
+["2026-12-26T15:00:00Z","Tottenham Hotspur",12,"Bournemouth",11,"Tottenham Hotspur win","Tottenham Hotspur Stadium","12th against 11th is close, but Spurs are at home against an out-of-form Bournemouth side.","Spurs lost 2-1 at Liverpool. Bournemouth drew 1-1 with Coventry despite 22 shots.","Nearly level in the table, so home advantage decides it."],
+["2026-12-26T17:30:00Z","Hull City",9,"Liverpool",4,"Liverpool win","MKM Stadium","Liverpool are 4th and beat Spurs 2-1 last time. Hull's five-game unbeaten run ended with a 2-1 loss to Man City.","Hull: lost 2-1 to Man City. Liverpool: won 2-1 at Spurs.","Hull at home makes it competitive, but Liverpool carry the pick."],
+["2026-12-26T20:00:00Z","Newcastle United",8,"Manchester City",2,"Manchester City win","St James' Park","Man City are 2nd, the league's top scorers, and had 25 shots against Hull. Newcastle's back-to-back away wins make this close, but City's quality away is the pick.","Newcastle: won 3-0 at Ipswich and 4-1 at Brentford. City: won 2-1 at Hull.","Newcastle at home are dangerous — the tightest away pick of Boxing Day."],
+["2026-12-27T14:00:00Z","Coventry City",15,"Chelsea",10,"Chelsea win","Coventry Building Society Arena","Chelsea are 10th against Coventry in 15th, a side that lost 6-0 to Villa recently. Chelsea lost 2-0 to Villa, but the gap in position still points away.","Coventry: heavy recent defeats, leakiest defence. Chelsea: lost 2-0 at home to Villa.","Position gap outweighs Chelsea's recent dip."],
+["2026-12-27T16:30:00Z","Manchester United",20,"Nottingham Forest",13,"Nottingham Forest win","Old Trafford","United are bottom on 11 points with only two wins in 16. Forest are 13th and just won at Everton, so the away side is the stronger pick despite Old Trafford.","United: bottom, lost 3-2 to Arsenal. Forest: won 2-1 at Everton.","Seven places and recent form both favour Forest."],
+["2026-12-27T19:00:00Z","Crystal Palace",18,"Arsenal",1,"Arsenal win","Selhurst Park","Arsenal are top, six points clear, unbeaten in 11 with only one loss in 16. Palace keep conceding late goals.","Palace: third late goal conceded in four games, drew 2-2 at Sunderland. Arsenal: beat United 3-2.","1st against 18th — the biggest gap of the round."],
+["2026-12-29T19:30:00Z","Hull City",9,"Leeds United",5,"Leeds United win","MKM Stadium","Leeds are 5th and beat Fulham 3-0. Hull host Liverpool three days earlier, so legs and position point to Leeds.","Hull host Liverpool on Boxing Day first. Leeds won 3-0 against Fulham.","Second game in four days for Hull — position and freshness favour Leeds."],
+["2026-12-29T19:30:00Z","Tottenham Hotspur",12,"Brighton & Hove Albion",3,"Brighton & Hove Albion win","Tottenham Hotspur Stadium","Brighton are 3rd with the league's best defence and won 4-0 last time. Spurs are 12th and have had a bumpy run.","Spurs host Bournemouth first. Brighton kept a tenth clean sheet at Ipswich.","Brighton's defence against Spurs' bumpy home form."],
+["2026-12-29T20:15:00Z","Everton",14,"Manchester City",2,"Manchester City win","Hill Dickinson Stadium","Man City are 2nd and the top scorers. Everton are 14th and six games without a win.","Everton lost at Forest, six without a win. City won at Hull with 25 shots.","Big position gap, even with Everton at home."],
+["2026-12-30T19:30:00Z","Coventry City",15,"Brentford",6,"Brentford win","Coventry Building Society Arena","Brentford are 6th and have kind fixtures in this run. Coventry are 15th with a leaky defence.","Coventry host Chelsea first. Brentford have lost only three of 16.","Nine places apart — away side favoured."],
+["2026-12-30T19:30:00Z","Crystal Palace",18,"Bournemouth",11,"Bournemouth win","Selhurst Park","Bournemouth are 11th against Palace in 18th, who keep conceding late goals. Home helps Palace, but position points away.","Palace host Arsenal first and have let late leads go. Bournemouth drew 1-1 with Coventry with 22 shots.","Palace face Arsenal three days before this — a tough week."],
+["2026-12-30T19:30:00Z","Fulham",17,"Arsenal",1,"Arsenal win","Craven Cottage","Arsenal are top and unbeaten in 11. Fulham have not won in eight games.","Fulham host Brighton first, lost their last two. Arsenal are six clear.","Leaders away at a winless-in-eight side."],
+["2026-12-30T19:30:00Z","Manchester United",20,"Sunderland",16,"Draw","Old Trafford","Bottom against 16th, both low on wins. United are at home but have only two wins in 16, so a draw is the honest pick.","United host Forest first. Sunderland drew 2-2 at Palace.","Two struggling sides — home advantage alone does not settle this."],
+["2026-12-30T19:30:00Z","Newcastle United",8,"Nottingham Forest",13,"Newcastle United win","St James' Park","Newcastle have hit form with back-to-back big away wins and are 8th at home. Forest are 13th and must go to Old Trafford first.","Newcastle won 3-0 and 4-1 away, host City first. Forest won at Everton.","Home ground, and Forest's second away game of the week."],
+["2026-12-30T20:15:00Z","Aston Villa",7,"Liverpool",4,"Draw","Villa Park","Villa are unbeaten in 12 at home against 4th-placed Liverpool. Two strong sides, short turnaround — a draw fits best.","Villa have the longest unbeaten run in the league. Liverpool won at Spurs.","Strength against strength — no clear winner stands out."],
+["2026-12-30T20:15:00Z","Ipswich Town",19,"Chelsea",10,"Chelsea win","Portman Road Stadium","Chelsea are 10th against Ipswich in 19th, who have not won in 10 and lost their last four.","Ipswich host Brentford first. Chelsea play Coventry on Sunday.","Ipswich face Brentford, Chelsea and Arsenal in this run."]
+];
+function ord(n){return n+(n==1?"st":n==2?"nd":n==3?"rd":"th")}
+var list=document.getElementById("list"),curDay="";
+M.forEach(function(m){
+ var d=new Date(m[0]);
+ var day=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+ if(day!==curDay){curDay=day;var h=document.createElement("h2");h.className="day";h.textContent=day;list.appendChild(h);}
+ var card=document.createElement("article");card.className="card";
+ var time=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+ card.innerHTML='<div class="top"><span>Premier League</span><span class="time">'+time+'</span></div>'
+ +'<div class="teams"><div class="team">'+m[1]+' <span class="pos">· '+ord(m[2])+'</span></div><div class="vs">v</div><div class="team away">'+m[3]+' <span class="pos">· '+ord(m[4])+'</span></div></div>'
+ +'<span class="chip">Pick: '+m[5]+'</span><p class="reason">'+m[6]+'</p>'
+ +'<details><summary>Why this pick?</summary><div class="factors">'
+ +'<div><span>Recent form</span>'+m[8]+'</div>'
+ +'<div><span>Past meetings</span>'+m[9]+'</div>'
+ +'<div><span>Venue and kickoff</span>'+m[7]+' · '+d.toLocaleString([],{weekday:"long",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})+' (your local time)</div>'
+ +'<div><span>Home advantage</span>'+m[1]+' are at home. Pick locks at kickoff.</div>'
+ +'</div></details>';
+ list.appendChild(card);
+});
+</script>
+</body>
+</html>
